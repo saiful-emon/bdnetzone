@@ -1,0 +1,80 @@
+name: Deploy theme to bdnetzone.com
+
+# Pushes the WordPress theme in theme/netzone/ to the live server over FTPS.
+# Runs only when theme files actually change, so editing docs or src/ alone
+# does not touch production.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'theme/netzone/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload theme over FTPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify deploy secrets are present
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          missing=""
+          if [ -z "$FTP_SERVER" ]; then missing="$missing FTP_SERVER"; fi
+          if [ -z "$FTP_USERNAME" ]; then missing="$missing FTP_USERNAME"; fi
+          if [ -z "$FTP_PASSWORD" ]; then missing="$missing FTP_PASSWORD"; fi
+          if [ -z "$FTP_SERVER_DIR" ]; then missing="$missing FTP_SERVER_DIR"; fi
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing"
+            echo "Add them under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          case "$FTP_SERVER_DIR" in
+            */) ;;
+            *) echo "::error::FTP_SERVER_DIR must end with a trailing slash."; exit 1 ;;
+          esac
+          # Two valid shapes, so a typo can never deploy outside the theme:
+          #   ./                                        FTP account scoped to the theme folder (recommended)
+          #   /public_html/wp-content/themes/netzone/   FTP account scoped to the home folder
+          case "$FTP_SERVER_DIR" in
+            ./|*themes/netzone/) ;;
+            *) echo "::error::FTP_SERVER_DIR must be './' or a path ending in themes/netzone/."; exit 1 ;;
+          esac
+          echo "Secrets present. Target directory validated."
+
+      - name: Deploy theme
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./theme/netzone/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # Never wipe the remote directory. Files removed from git stay on the
+          # server until deleted by hand — safer than risking the live theme.
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store
+            **/Thumbs.db
+
+      - name: Done
+        run: |
+          echo "Theme uploaded."
+          echo "If the site still looks unchanged, purge SpeedyCache in wp-admin."

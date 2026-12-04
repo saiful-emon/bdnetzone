@@ -1,0 +1,28 @@
+/*
+Theme Name: Net Zone
+Theme URI: https://bdnetzone.com
+Author: Net Zone
+Author URI: https://bdnetzone.com
+Description: Custom 3D-scroll WordPress theme for Net Zone ISP (bdnetzone.com) — Bengali-first design, BTRC-approved tariff pricing, bKash pay-bill flow, coverage checker, mobile quick bar. Main styles load from assets/css/main.css.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: netzone
+Tags: dark, green, one-column, custom-menu, translation-ready
+*/
+
+/* All theme styles live in assets/css/main.css (enqueued by functions.php).
+   Add small overrides below if needed. */
+
+/* WordPress core alignment/caption classes */
+.alignleft{float:left;margin:0 20px 12px 0}
+.alignright{float:right;margin:0 0 12px 20px}
+.aligncenter{display:block;margin:12px auto}
+.wp-caption{max-width:100%}
+.wp-caption-text{font-size:.85rem;color:#5B6E60;text-align:center;margin-top:6px}
+.screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.post-content img{border-radius:14px}
+.post-content a{color:#2f8f27;font-weight:700}

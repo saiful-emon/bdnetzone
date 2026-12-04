@@ -1,0 +1,12 @@
+---
+# Fallback deploy method, only used if you set up cPanel > Git Version Control
+# instead of the GitHub Action. Replace CPANEL_USERNAME with your cPanel user,
+# then in cPanel click "Update from Remote" followed by "Deploy HEAD Commit".
+#
+# The GitHub Action in .github/workflows/deploy.yml is the primary method and
+# needs no changes here.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/CPANEL_USERNAME/public_html/wp-content/themes/netzone/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R theme/netzone/* $DEPLOYPATH

@@ -1,0 +1,29 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Build artifacts (the theme zip is rebuilt on demand, not tracked)
+*.zip
+vercel-upload/
+
+# Secrets — never commit these. Credentials live in GitHub Secrets only.
+.env
+.env.*
+*.pem
+*.key
+ftp-config*
+wp-config.php
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (only used by the docx guide generator)
+node_modules/
+
+# FTP deploy action state file
+.ftp-deploy-sync-state.json
