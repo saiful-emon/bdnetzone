@@ -55,11 +55,24 @@ docs/           install guide + WordPress owner's manual (.docx)
 
 ## 3. How changes reach the live site
 
+**Auto-deploy is live and verified working as of 4 December 2026.**
+
 Push to `main` → GitHub Action (`.github/workflows/deploy.yml`) uploads
-`theme/netzone/` to the server over FTPS → live.
+`theme/netzone/` to the server over FTPS → live in about 15 seconds.
 
 The Action only fires when files under `theme/netzone/` change, so rebuild and
 commit the generated theme, not just the source.
+
+Setup already done, do not redo it:
+- A deploy-only FTP account exists in cPanel, scoped to the theme folder, so the
+  credential cannot touch anything else on the server.
+- Four GitHub repository secrets are set: `FTP_SERVER`, `FTP_USERNAME`,
+  `FTP_PASSWORD`, `FTP_SERVER_DIR` (which is `./`).
+- `FTP_SERVER` must be `bdnetzone.com`. There is no `ftp.bdnetzone.com` DNS
+  record, so the hostname cPanel suggests does not resolve. This cost an hour
+  once already.
+
+The repo lives locally at `C:\Users\Fast\Downloads\netzone-website-package\bdnetzone`.
 
 Hosting is **cPanel** (Softaculous stack: JetBackup, Backuply, Pagelayer,
 Loginizer, SiteSEO, SpeedyCache). Not Hostinger — his other sites are, this one
@@ -163,7 +176,21 @@ use commas, colons or full stops.
 
 ---
 
-## 7. Known next steps
+## 7. Project history
+
+- **Built in 2026** across several sessions: 22 pages, Bengali-first, custom 3D
+  scroll effects, a coverage checker, a speed test and a speed calculator.
+- **Packages were corrected twice.** An early draft used ceiling prices from a
+  general BTRC notice; the real chart came from Net Zone's own approved tariff
+  letters for both thanas. The nine-tier chart in section 4 is the correct one.
+- **Sirajdikhan was added later**, alongside the correction from "5+ years" to
+  "since 2015", after the owner supplied both licence letters.
+- **December 2026:** the GitHub repo held a stale, broken July static export.
+  It was replaced with this full project source. Auto-deploy was then set up
+  and its first run shipped the per-Mbps column removal, which had been sitting
+  undeployed.
+
+## 8. Known next steps
 
 - UI repolish is wanted: replace the IntersectionObserver reveals with CSS scroll-driven animations, fix the render-blocking Google Fonts load, tighten mobile spacing and tap targets, improve focus states and contrast.
 - Three testimonials on the homepage are still placeholders and need real customer quotes.
