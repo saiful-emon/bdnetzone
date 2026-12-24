@@ -84,8 +84,14 @@ wp-admin → SpeedyCache → Purge All Cache.
 ### What git does NOT control
 
 Blog posts, pages, menus, comments, media and Customizer values live in the
-WordPress database. They cannot be pushed from here. Blog publishing stays in
-wp-admin → Posts → Add New. Contact details and the bKash number are edited in
+WordPress database. They cannot be pushed through git. Blog posts can be pasted
+by hand in wp-admin → Posts → Add New, or created and scheduled from a Claude
+session through the WordPress REST API (`/wp-json/wp/v2/posts`, `status: "future"`,
+`date_gmt`). The REST login is a WordPress Application Password saved as a network
+secret on the cloud environment, never in this repo. Posts 13 to 22 were scheduled
+this way in December 2026: twice a week (Sun and Wed, 10:00 Bangladesh time, which
+is 04:00 UTC) from 27 Dec 2026 to 27 Jan 2027. Post categories now exist in
+WordPress; the 12 older posts are still in "Uncategorized". Contact details and the bKash number are edited in
 Appearance → Customize → "Net Zone তথ্য", never in code.
 
 ---
