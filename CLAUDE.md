@@ -47,7 +47,7 @@ page. That is the main footgun in this repo.
 src/            build pipeline — bodies/ holds per-page body HTML
 theme/netzone/  the deployable WordPress theme (generated, except functions.php)
 preview/        static build of all 22 pages; also the header/footer source
-content/blog-posts/  12 paste-ready blog posts for wp-admin
+content/blog-posts/  77 blog posts (HTML) + CALENDAR-2027.md; 23-77 are scheduled in WordPress
 docs/           install guide + WordPress owner's manual (.docx)
 ```
 
@@ -91,7 +91,11 @@ session through the WordPress REST API (`/wp-json/wp/v2/posts`, `status: "future
 secret on the cloud environment, never in this repo. Posts 13 to 22 were scheduled
 this way in December 2026: twice a week (Sun and Wed, 10:00 Bangladesh time, which
 is 04:00 UTC) from 27 Dec 2026 to 27 Jan 2027. Post categories now exist in
-WordPress, and all 22 posts are filed in them (Dec 2026). Contact details and the bKash number are edited in
+WordPress, and all 22 posts are filed in them (Dec 2026). Posts 23 to 77 (55 posts)
+were scheduled the same way in December 2026 for Feb to Dec 2027: five a month on the
+3rd, 9th, 15th, 21st and 27th at 10:00 Bangladesh time. The plan is in
+`content/blog-posts/CALENDAR-2027.md`. To edit a scheduled post, change it in wp-admin
+(Posts, filter "Scheduled"); editing the repo file does not update WordPress. Contact details and the bKash number are edited in
 Appearance → Customize → "Net Zone তথ্য", never in code.
 
 ---
