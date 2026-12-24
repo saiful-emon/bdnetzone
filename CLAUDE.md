@@ -91,7 +91,7 @@ session through the WordPress REST API (`/wp-json/wp/v2/posts`, `status: "future
 secret on the cloud environment, never in this repo. Posts 13 to 22 were scheduled
 this way in December 2026: twice a week (Sun and Wed, 10:00 Bangladesh time, which
 is 04:00 UTC) from 27 Dec 2026 to 27 Jan 2027. Post categories now exist in
-WordPress; the 12 older posts are still in "Uncategorized". Contact details and the bKash number are edited in
+WordPress, and all 22 posts are filed in them (Dec 2026). Contact details and the bKash number are edited in
 Appearance → Customize → "Net Zone তথ্য", never in code.
 
 ---
