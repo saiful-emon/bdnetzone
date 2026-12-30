@@ -127,31 +127,31 @@ get_header();
     </div>
   </div>
 
-  <!-- Slide 3 — bKash Pay Bill -->
-  <div class="slide s-bkash">
+  <!-- Slide 3: Bangla QR Pay Bill -->
+  <div class="slide s-qr">
     <div class="wrap slide-grid">
       <div>
-        <span class="kicker bn" style="color:#FF9DC6;border-color:rgba(226,19,110,.4);background:rgba(226,19,110,.1)">📱 ডিজিটাল পেমেন্ট</span>
-        <h1 class="bn">যে কোন স্থান থেকে <span class="hl-pink">বিকাশ</span>-এ<br>বিল পরিশোধ করুন</h1>
-        <p class="lead bn">লাইনে দাঁড়ানোর দিন শেষ — ঘরে বসে মোবাইলেই মাসিক বিল দিন। দ্রুত, নিরাপদ, ঝামেলাহীন।</p>
+        <span class="kicker bn">📱 ডিজিটাল পেমেন্ট</span>
+        <h1 class="bn">যে কোন স্থান থেকে<br><span class="hl" style="white-space:nowrap">বাংলা QR-এ</span> বিল দিন</h1>
+        <p class="lead bn">লাইনে দাঁড়ানোর দিন শেষ। বিকাশ, নগদ, রকেট বা ব্যাংকের অ্যাপে QR স্ক্যান করে ঘরে বসেই মাসিক বিল দিন।</p>
         <div class="hero-btns">
-          <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>" class="btn btn-bkash btn-lg bn">পে বিল করুন</a>
+          <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>" class="btn btn-green btn-lg bn">পে বিল করুন</a>
           <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>" class="btn btn-ghost btn-lg bn">নিয়ম দেখুন</a>
         </div>
         <div class="hero-feats bn">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>ইনস্ট্যান্ট কনফার্মেশন</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>১০০% নিরাপদ</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>যেকোনো বাংলা QR অ্যাপ</span>
         </div>
       </div>
       <div class="hero-art">
         <div class="phone" data-depth=".18" style="transform:rotate(4deg)">
           <div class="screen">
-            <div class="pk-head"><span class="pk-logo">b</span> বিকাশ পেমেন্ট</div>
+            <div class="pk-head qr"><span class="pk-logo">QR</span> বাংলা QR পেমেন্ট</div>
             <div class="pk-body bn">
-              <div class="pk-row"><div><small>মার্চেন্ট</small>M/s. Net Zone<div class="pk-num">01339-334256</div></div></div>
+              <div class="pk-row"><div><small>মার্চেন্ট</small>M/S NET ZONE<div class="pk-num qr"><?php echo esc_html( nz_opt('qr_merchant_id') ); ?></div></div></div>
               <div class="pk-row"><div><small>রেফারেন্স</small>কাস্টমার আইডি</div></div>
-              <div class="pk-row"><div><small>পরিমাণ</small>৳ ৫০০</div></div>
-              <div class="pk-btn">পেমেন্ট নিশ্চিত করুন →</div>
+              <div class="pk-row"><div><small>পরিমাণ</small>৳ ৬০০</div></div>
+              <div class="pk-btn qr">পেমেন্ট নিশ্চিত করুন →</div>
             </div>
           </div>
         </div>
@@ -501,7 +501,7 @@ get_header();
       </details>
       <details>
         <summary class="bn">বিল কীভাবে দেব? <span class="ic">＋</span></summary>
-        <div class="acc-body bn">ঘরে বসেই বিকাশে বিল দিতে পারবেন। বিস্তারিত নিয়ম দেখুন আমাদের <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>" style="color:var(--green-dark);font-weight:700">পে বিল পেজে</a>, অথবা অ্যাকাউন্টস নম্বরে কল করুন: <?php echo esc_html( nz_opt('accounts_phone') ); ?>।</div>
+        <div class="acc-body bn">ঘরে বসেই বিকাশ, নগদ, রকেট বা ব্যাংকের অ্যাপে আমাদের বাংলা QR স্ক্যান করে বিল দিতে পারবেন। বিস্তারিত নিয়ম দেখুন আমাদের <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>" style="color:var(--green-dark);font-weight:700">পে বিল পেজে</a>, অথবা অ্যাকাউন্টস নম্বরে কল করুন: <?php echo esc_html( nz_opt('accounts_phone') ); ?>।</div>
       </details>
       <details>
         <summary class="bn">বার্ষিক পেমেন্টে ছাড় আছে? <span class="ic">＋</span></summary>

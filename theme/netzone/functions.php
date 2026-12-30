@@ -40,6 +40,8 @@ function nz_defaults() {
 		'email'          => 'Iftakhyrul@bdnetzone.com',
 		'address'        => 'হাসাড়া, শ্রীনগর, মুন্সীগঞ্জ',
 		'bkash_number'   => '01339-334256',
+		'qr_merchant_id' => '9006019903946601',
+		'qr_image'       => '',
 		'whatsapp'       => '8801921046247',
 		'facebook_url'   => '#',
 	);
@@ -53,6 +55,12 @@ function nz_opt( $key ) {
 
 function nz_tel( $key ) {
 	return preg_replace( '/[^0-9+]/', '', nz_opt( $key ) );
+}
+
+/* Bangla QR image: the uploaded one from the Customizer, or the theme's default. */
+function nz_qr_url() {
+	$img = nz_opt( 'qr_image' );
+	return $img ? $img : get_template_directory_uri() . '/assets/img/netzone-bangla-qr.png';
 }
 
 function nz_wa_url() {
@@ -84,7 +92,7 @@ function nz_nav_link( $slug, $label ) {
 /* -------------------------------------------------- customizer */
 add_action( 'customize_register', function ( $wp_customize ) {
 	$wp_customize->add_section( 'nz_info', array(
-		'title'    => 'Net Zone তথ্য (Contact & bKash)',
+		'title'    => 'Net Zone তথ্য (Contact, Bangla QR & bKash)',
 		'priority' => 20,
 	) );
 
@@ -94,7 +102,8 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'accounts_phone' => array( 'অ্যাকাউন্টস / বিলিং ফোন', 'text' ),
 		'email'          => array( 'ইমেইল', 'text' ),
 		'address'        => array( 'ঠিকানা (ফুটারে দেখাবে)', 'text' ),
-		'bkash_number'   => array( 'bKash মার্চেন্ট নম্বর ⚠️ অবশ্যই আসল নম্বর দিন', 'text' ),
+		'bkash_number'   => array( 'bKash মার্চেন্ট নম্বর (বিকল্প উপায়) ⚠️ অবশ্যই আসল নম্বর দিন', 'text' ),
+		'qr_merchant_id' => array( 'বাংলা QR মার্চেন্ট আইডি (অ্যাপের রসিদে যে আইডি দেখায়)', 'text' ),
 		'whatsapp'       => array( 'WhatsApp নম্বর (শুধু সংখ্যা, যেমন 8801921046247)', 'text' ),
 		'facebook_url'   => array( 'Facebook পেজ URL', 'url' ),
 	);
@@ -110,6 +119,17 @@ add_action( 'customize_register', function ( $wp_customize ) {
 			'type'    => 'text',
 		) );
 	}
+
+	// Bangla QR image. Leave empty to use the QR that ships with the theme.
+	$wp_customize->add_setting( 'nz_qr_image', array(
+		'default'           => '',
+		'sanitize_callback' => 'esc_url_raw',
+	) );
+	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'nz_qr_image', array(
+		'label'       => 'বাংলা QR ছবি',
+		'description' => 'নতুন QR পেলে এখানে আপলোড করুন। খালি রাখলে থিমের QR দেখাবে। QR বদলালে উপরের মার্চেন্ট আইডিও বদলে দিন।',
+		'section'     => 'nz_info',
+	) ) );
 } );
 
 /* -------------------------------------------------- head extras */

@@ -149,10 +149,19 @@ Coverage lives in two places and both must agree: the chips in
 ### Contact
 
 Support 24/7 +880 1921-046247 · General +880 1797-570256 · Accounts +880 1859-664230
-Email Iftakhyrul@bdnetzone.com · bKash merchant **01339-334256**
-Address হাসাড়া, শ্রীনগর, মুন্সীগঞ্জ
+Email Iftakhyrul@bdnetzone.com · Address হাসাড়া, শ্রীনগর, মুন্সীগঞ্জ
 
-All of these are Customizer-driven in the theme (`nz_opt()` / `nz_tel()`), so the
+**Bill payment (changed Dec 2026): Bangla QR is the primary method.** It is a BRAC Bank
+Bangla QR: merchant name `M/S NET ZONE`, merchant ID **9006019903946601** (the ID bKash shows
+on the receipt; it is inside the QR), terminal 86079453. The printed sheet also shows a BRAC
+Bank merchant ID 460000000079453, which apps do not show; the site does not use it. Customers
+pay from any Bangla QR app and type their customer ID in the reference. The QR image is
+`preview/assets/img/netzone-bangla-qr.png`, regenerated from the decoded payload and verified to
+decode identically. The old bKash merchant number **01339-334256** stays on the Pay Bill page
+as a backup until the owner confirms whether it still works.
+
+All of these, plus the QR merchant ID (`qr_merchant_id`) and an optional uploaded QR image
+(`qr_image`, read through `nz_qr_url()`), are Customizer-driven in the theme (`nz_opt()` / `nz_tel()`), so the
 PHP must never hardcode them. The static `preview/` build does hardcode them,
 which is expected.
 

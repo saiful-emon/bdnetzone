@@ -57,6 +57,12 @@ def phpify(html):
     # bKash merchant
     s = s.replace('data-copy="01XXXXXXXXX"', 'data-copy="<?php echo esc_attr( nz_tel(\'bkash_number\') ); ?>"')
     s = s.replace('01XXX-XXXXXX', '<?php echo esc_html( nz_opt(\'bkash_number\') ); ?>')
+    s = s.replace('data-copy="01339334256"', 'data-copy="<?php echo esc_attr( nz_tel(\'bkash_number\') ); ?>"')
+    s = s.replace('01339-334256', '<?php echo esc_html( nz_opt(\'bkash_number\') ); ?>')
+    # Bangla QR merchant ID and QR image
+    s = s.replace('data-copy="9006019903946601"', 'data-copy="<?php echo esc_attr( nz_opt(\'qr_merchant_id\') ); ?>"')
+    s = s.replace('9006019903946601', '<?php echo esc_html( nz_opt(\'qr_merchant_id\') ); ?>')
+    s = s.replace('assets/img/netzone-bangla-qr.png', '<?php echo esc_url( nz_qr_url() ); ?>')
     # footer address + year
     s = s.replace('হাসাড়া, শ্রীনগর, মুন্সীগঞ্জ<', '<?php echo esc_html( nz_opt(\'address\') ); ?><')
     s = s.replace('<span data-year>2026</span>', '<?php echo esc_html( date_i18n(\'Y\') ); ?>')

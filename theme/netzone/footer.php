@@ -18,7 +18,7 @@
       <div class="foot-links bn">
         <a href="<?php echo esc_url( home_url('/packages/') ); ?>">→ প্যাকেজ ও মূল্য</a>
         <a href="<?php echo esc_url( home_url('/coverage/') ); ?>">→ কভারেজ এরিয়া</a>
-        <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>">→ বিকাশে পে বিল</a>
+        <a href="<?php echo esc_url( home_url('/pay-bill/') ); ?>">→ বাংলা QR-এ পে বিল</a>
         <a href="<?php echo esc_url( home_url('/speed-test/') ); ?>">→ স্পিড টেস্ট</a>
         <a href="<?php echo esc_url( home_url('/speed-calculator/') ); ?>">→ স্পিড ক্যালকুলেটর</a>
         <a href="<?php echo esc_url( home_url('/support/') ); ?>">→ সাপোর্ট ও FAQ</a>
