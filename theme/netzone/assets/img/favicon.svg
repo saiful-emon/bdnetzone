@@ -1,7 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0B0F0D"/>
-  <path d="M14 38 C 24 24, 40 20, 52 24" stroke="#47BA3D" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-  <path d="M18 44 C 27 34, 40 30, 49 32" stroke="#47BA3D" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
-  <path d="M52 10 L54.2 17 L61 19.2 L54.2 21.4 L52 28.4 L49.8 21.4 L43 19.2 L49.8 17 Z" fill="#6BE05A"/>
-  <text x="14" y="56" font-family="Arial,sans-serif" font-weight="800" font-size="17" fill="#fff" font-style="italic">NZ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="67.7 -21.7 258.5 258.5">
+  <rect x="67.7" y="-21.7" width="258.5" height="258.5" rx="56.9" fill="#fff"/>
+  <g fill="#70BD55"><path fill-rule="evenodd" d="M158.8 178.3A69 125.7 123.6 1 0 235.1 63.4A69 125.7 123.6 1 0 158.8 178.3ZM156.6 160A58.6 107.3 123.8 1 0 221.8 62.6A58.6 107.3 123.8 1 0 156.6 160Z"/><path d="M258.9 4L216.8 126.1L207.2 120.5L247.9 21.3L174.8 99L165.5 92.6Z"/></g>
 </svg>

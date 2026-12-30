@@ -163,7 +163,11 @@ which is expected.
 Brand green `#47BA3D` (`--green`), lighter `#6BE05A`, dark `#2f8f27`.
 Dark sections on `#0B0F0D`; light sections use the `.on-paper` class.
 Fonts: Hind Siliguri for Bengali (class `bn`), Manrope for Latin.
-Logo is inline SVG (orbit ellipse + needle, serif "Net Zone") in the header and footer.
+Logo: the official Net Zone logo (thick tilted dish ring + "A"-shaped needle, grey "Net",
+green "Zone", logo green `#70BD55`, grey `#A0948F`), rebuilt as vector shapes in Dec 2026 from
+the owner's logo file. The header and footer use a horizontal version, inlined in
+`preview/index.html`. Master files (stacked, horizontal, icon, PNG exports) are in `docs/brand/`.
+The wordmark is Crimson Text converted to outlines, so it needs no web font.
 
 3D scroll effects are home-grown: `data-fx` attributes with an IntersectionObserver,
 `data-depth` parallax, `.tilt` cards. All of it degrades correctly under
